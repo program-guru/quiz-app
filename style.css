@@ -1,98 +1,126 @@
-/* General Body Styles */
+/* General Layout */
 body {
-    font-family: 'Arial', sans-serif;
-    background-color: #e0f7fa; /* Light blue background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f8ff; /* Alice Blue */
     margin: 0;
     padding: 20px;
     display: flex;
     justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
 }
 
-/* The Main Card Container */
-.quiz-container {
+.main-container {
     background-color: white;
     width: 100%;
-    max-width: 600px; /* Ensures it doesn't get too wide on PC */
+    max-width: 600px;
     padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e6e6e6;
+    padding-bottom: 10px;
 }
 
 h1 {
-    text-align: center;
-    color: #00796b;
-}
-
-p {
-    text-align: center;
-    color: #555;
+    color: #2c3e50;
+    margin: 0;
 }
 
 /* Question Styles */
-.question-box {
-    margin-bottom: 20px;
+.question-item {
+    margin-bottom: 25px;
     padding: 15px;
-    border-bottom: 1px solid #eee;
+    background-color: #fafafa;
+    border-radius: 8px;
+    border: 1px solid #ddd;
 }
 
-h3 {
+.question-item h3 {
     margin-top: 0;
+    font-size: 1.2rem;
     color: #333;
 }
 
-/* Radio Button Labels */
 label {
-    display: block; /* Makes each option appear on a new line */
-    margin: 8px 0;
+    display: block;
+    margin: 10px 0;
     cursor: pointer;
-    font-size: 1.1em;
+    font-size: 1rem;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+label:hover {
+    background-color: #eef;
 }
 
 input[type="radio"] {
     margin-right: 10px;
-    transform: scale(1.2); /* Makes radio buttons slightly larger */
+    transform: scale(1.2);
 }
 
-/* Button Styles */
+/* Buttons */
 button {
     width: 100%;
     padding: 15px;
-    background-color: #00796b;
+    background-color: #4CAF50;
     color: white;
     border: none;
-    border-radius: 8px;
-    font-size: 18px;
+    border-radius: 6px;
+    font-size: 1.1rem;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: 0.3s;
 }
 
 button:hover {
-    background-color: #004d40;
+    background-color: #45a049;
 }
 
-/* Feedback Styles */
+.retry-btn {
+    background-color: #2196F3;
+    margin-top: 15px;
+}
+
+/* Feedback text */
 .feedback {
+    margin-top: 10px;
     font-weight: bold;
-    margin-top: 5px;
-    text-align: left;
+    display: block;
 }
 
-.correct-text {
-    color: green;
-}
+.correct { color: #2e7d32; }
+.wrong { color: #c62828; }
 
-.wrong-text {
-    color: red;
-}
-
-/* Result Section */
-.hidden {
-    display: none;
-}
-
+/* Results */
+.hidden { display: none; }
 #result-section {
     text-align: center;
     margin-top: 20px;
     padding-top: 20px;
     border-top: 2px dashed #ccc;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    .main-container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 1rem;
+    }
 }
