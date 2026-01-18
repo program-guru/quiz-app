@@ -1,114 +1,102 @@
-// 1. JSON Data Source (The Questions)
+// 1. JSON Data (Questions)
 const quizData = [
     {
         id: 1,
-        question: "Which planet is known as the Red Planet?",
-        options: ["Earth", "Mars", "Jupiter"],
-        answer: "Mars"
+        question: "What is the blue planet in our solar system?",
+        options: ["Mars", "Earth", "Saturn"],
+        answer: "Earth"
     },
     {
         id: 2,
-        question: "What is the boiling point of water?",
-        options: ["100°C", "0°C", "50°C"],
-        answer: "100°C"
+        question: "Which state of matter is rain?",
+        options: ["Solid", "Liquid", "Gas"],
+        answer: "Liquid"
     },
     {
         id: 3,
-        question: "Which part of the plant absorbs water?",
-        options: ["Leaves", "Stem", "Roots"],
-        answer: "Roots"
+        question: "What powers the water cycle?",
+        options: ["The Moon", "The Sun", "Electricity"],
+        answer: "The Sun"
     },
     {
         id: 4,
-        question: "What animal group do frogs belong to?",
-        options: ["Mammals", "Amphibians", "Reptiles"],
-        answer: "Amphibians"
+        question: "Which animal lives in the ocean?",
+        options: ["Blue Whale", "Giraffe", "Eagle"],
+        answer: "Blue Whale"
     }
 ];
 
-// 2. Populate HTML on page load
+// 2. Build the Quiz
 const quizBody = document.getElementById('quiz-body');
 
-// Loop through the JSON data and create HTML for each question
 quizData.forEach((item, index) => {
-    // Create a container div for the question
+    // Create Box
     const div = document.createElement('div');
     div.classList.add('question-item');
 
-    // Create the question title
+    // Title
     const title = document.createElement('h3');
     title.textContent = `${index + 1}. ${item.question}`;
     div.appendChild(title);
 
-    // Create the radio buttons for options
+    // Options
     item.options.forEach(option => {
         const label = document.createElement('label');
         const input = document.createElement('input');
         input.type = 'radio';
-        input.name = `question${item.id}`; // Group radios by question ID
+        input.name = `question${item.id}`;
         input.value = option;
-
+        
         label.appendChild(input);
-        label.append(option); // Add text after radio
+        label.append(option);
         div.appendChild(label);
     });
 
-    // Create a placeholder for the feedback message
+    // Feedback Text
     const feedback = document.createElement('p');
     feedback.id = `feedback${item.id}`;
     feedback.classList.add('feedback');
     div.appendChild(feedback);
 
-    // Add everything to the main quiz body
     quizBody.appendChild(div);
 });
 
-// 3. Submit and Check Logic
+// 3. Handle Submit
 function submitQuiz() {
     let score = 0;
-
+    
     quizData.forEach(item => {
-        // Find the selected radio button for this specific question
-        const selectedOption = document.querySelector(`input[name="question${item.id}"]:checked`);
-        const feedbackElement = document.getElementById(`feedback${item.id}`);
+        const selected = document.querySelector(`input[name="question${item.id}"]:checked`);
+        const feedbackEl = document.getElementById(`feedback${item.id}`);
 
-        if (selectedOption) {
-            const userAnswer = selectedOption.value;
-
-            // Check if correct
-            if (userAnswer === item.answer) {
+        if (selected) {
+            if (selected.value === item.answer) {
                 score++;
-                feedbackElement.textContent = "Correct!";
-                feedbackElement.className = "feedback correct";
+                feedbackEl.textContent = "Correct!";
+                feedbackEl.className = "feedback correct";
             } else {
-                feedbackElement.textContent = `Wrong. Correct answer: ${item.answer}`;
-                feedbackElement.className = "feedback wrong";
+                feedbackEl.textContent = `Wrong. Answer is ${item.answer}`;
+                feedbackEl.className = "feedback wrong";
             }
         } else {
-            // If they didn't select anything
-            feedbackElement.textContent = "Please select an answer.";
-            feedbackElement.className = "feedback wrong";
+            feedbackEl.textContent = "Please pick an answer.";
+            feedbackEl.className = "feedback wrong";
         }
     });
 
-    // Display Results
-    const resultSection = document.getElementById('result-section');
-    const scoreSpan = document.getElementById('score');
-    const totalSpan = document.getElementById('total');
-    const message = document.getElementById('message');
+    // Show Results
+    document.getElementById('score').textContent = score;
+    document.getElementById('total').textContent = quizData.length;
+    document.getElementById('result-section').classList.remove('hidden');
+    document.getElementById('submitBtn').style.display = 'none'; // Hide submit button
 
-    scoreSpan.textContent = score;
-    totalSpan.textContent = quizData.length;
-    resultSection.classList.remove('hidden');
-
-    // Hide the submit button so they don't submit twice
-    document.getElementById('submitBtn').style.display = 'none';
-
+    // Custom Message
+    const msg = document.getElementById('message');
     if (score === quizData.length) {
-        message.textContent = "Perfect Score! Great job!";
-    } else if (score > quizData.length / 2) {
-        message.textContent = "Good effort! Keep practicing.";
+        msg.textContent = "Fantastic! You are a science star!";
+    } else if (score > 1) {
+        msg.textContent = "Good job! Keep learning.";
     } else {
-        message.textContent = "Keep studying and try again!";
+        msg.textContent = "Don't give up! Try again.";
     }
 }

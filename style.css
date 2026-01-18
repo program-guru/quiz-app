@@ -1,126 +1,124 @@
-/* General Layout */
+/* --- Blue Theme Setup --- */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f0f8ff; /* Alice Blue */
+    font-family: 'Verdana', sans-serif;
+    background-color: #e3f2fd; /* Very Light Blue Background */
     margin: 0;
     padding: 20px;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
     min-height: 100vh;
 }
 
-.main-container {
+.quiz-container {
     background-color: white;
     width: 100%;
     max-width: 600px;
     padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(21, 101, 192, 0.2); /* Blue shadow */
+    border-top: 5px solid #1565c0; /* Dark Blue top accent */
 }
 
+/* Headers */
 header {
     text-align: center;
-    margin-bottom: 25px;
-    border-bottom: 2px solid #e6e6e6;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #bbdefb; /* Light Blue line */
     padding-bottom: 10px;
 }
 
 h1 {
-    color: #2c3e50;
+    color: #0d47a1; /* Deep Blue */
     margin: 0;
 }
 
-/* Question Styles */
+p {
+    color: #546e7a; /* Blue-Grey text */
+}
+
+/* Question Box */
 .question-item {
-    margin-bottom: 25px;
+    background-color: #f1f8ff; /* Alice Blue (very faint) */
+    border: 1px solid #bbdefb;
     padding: 15px;
-    background-color: #fafafa;
+    margin-bottom: 20px;
     border-radius: 8px;
-    border: 1px solid #ddd;
 }
 
 .question-item h3 {
     margin-top: 0;
-    font-size: 1.2rem;
-    color: #333;
+    color: #1565c0; /* Medium Dark Blue */
 }
 
+/* Options (Radio Buttons) */
 label {
     display: block;
-    margin: 10px 0;
+    margin: 8px 0;
     cursor: pointer;
     font-size: 1rem;
-    padding: 5px;
+    color: #333;
+    padding: 8px;
     border-radius: 4px;
+    transition: background 0.2s;
 }
 
 label:hover {
-    background-color: #eef;
+    background-color: #bbdefb; /* Light Blue highlight on hover */
 }
 
 input[type="radio"] {
     margin-right: 10px;
-    transform: scale(1.2);
+    accent-color: #1565c0; /* Makes the dot blue */
+    transform: scale(1.1);
 }
 
 /* Buttons */
 button {
     width: 100%;
     padding: 15px;
-    background-color: #4CAF50;
+    background-color: #1976d2; /* Standard Blue */
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 1.1rem;
+    font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background 0.3s;
 }
 
 button:hover {
-    background-color: #45a049;
+    background-color: #0d47a1; /* Darker Blue on hover */
 }
 
 .retry-btn {
-    background-color: #2196F3;
+    background-color: #0288d1; /* Lighter Blue for retry */
     margin-top: 15px;
 }
 
-/* Feedback text */
+/* Results & Feedback */
+.hidden { display: none; }
+
+#result-section {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 2px dashed #90caf9;
+    padding-top: 20px;
+}
+
 .feedback {
     margin-top: 10px;
     font-weight: bold;
     display: block;
 }
 
-.correct { color: #2e7d32; }
+/* Keep Green/Red for correctness as it is standard, but you can change to Blue/Orange if preferred */
+.correct { color: #2e7d32; } 
 .wrong { color: #c62828; }
 
-/* Results */
-.hidden { display: none; }
-#result-section {
-    text-align: center;
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 2px dashed #ccc;
-}
-
-/* --- MOBILE RESPONSIVENESS --- */
+/* --- Mobile Responsiveness --- */
 @media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-    
-    .main-container {
-        padding: 15px;
-    }
-
-    h1 {
-        font-size: 1.5rem;
-    }
-
-    button {
-        padding: 12px;
-        font-size: 1rem;
-    }
+    body { padding: 10px; }
+    .quiz-container { padding: 15px; }
+    h1 { font-size: 1.5rem; }
+    button { padding: 12px; }
 }
