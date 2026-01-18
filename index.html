@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4th Grade Science Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Science Quiz</h1>
+        <p>Test your knowledge of nature and the universe!</p>
+        
+        <form id="quizForm">
+            <div class="question-box" id="q1-box">
+                <h3>1. Which planet is closest to the Sun?</h3>
+                <label><input type="radio" name="q1" value="venus"> Venus</label>
+                <label><input type="radio" name="q1" value="mercury"> Mercury</label>
+                <label><input type="radio" name="q1" value="mars"> Mars</label>
+                <p class="feedback" id="feedback-q1"></p>
+            </div>
+
+            <div class="question-box" id="q2-box">
+                <h3>2. What do plants need to make their own food?</h3>
+                <label><input type="radio" name="q2" value="sunlight"> Sunlight</label>
+                <label><input type="radio" name="q2" value="sandwich"> Sandwiches</label>
+                <label><input type="radio" name="q2" value="rocks"> Rocks</label>
+                <p class="feedback" id="feedback-q2"></p>
+            </div>
+
+            <div class="question-box" id="q3-box">
+                <h3>3. When water freezes, what state of matter does it become?</h3>
+                <label><input type="radio" name="q3" value="liquid"> Liquid</label>
+                <label><input type="radio" name="q3" value="gas"> Gas</label>
+                <label><input type="radio" name="q3" value="solid"> Solid</label>
+                <p class="feedback" id="feedback-q3"></p>
+            </div>
+
+            <div class="question-box" id="q4-box">
+                <h3>4. Which gas do humans breathe in to survive?</h3>
+                <label><input type="radio" name="q4" value="oxygen"> Oxygen</label>
+                <label><input type="radio" name="q4" value="carbon"> Carbon Dioxide</label>
+                <label><input type="radio" name="q4" value="helium"> Helium</label>
+                <p class="feedback" id="feedback-q4"></p>
+            </div>
+
+            <button type="button" onclick="submitQuiz()">Submit Answers</button>
+        </form>
+
+        <div id="result-section" class="hidden">
+            <h2>Your Score: <span id="score">0</span>/4</h2>
+            <p id="message"></p>
+            <button onclick="location.reload()">Try Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
